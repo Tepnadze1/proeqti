@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport აუცილებელია ტელეფონზე სწორი ზომისთვის (mobile-first) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mount Sleet Winter Tours</title>
+
+  <!-- SCSS-იდან დაკომპილირებული სტილი (scss/main.scss → css/main.css) -->
+  <link rel="stylesheet" href="./style/syle.css">
+</head>
+<body>
+  <!-- ამბობს CSS-ს, რომ JS მუშაობს (ანიმაციების დასამალად/გამოსაჩენად) -->
+  <script>document.body.classList.add('js');</script>
+
+  <!-- აიქონები ერთხელ აქ აღიწერება და ქვემოთ <use>-თი მეორდება -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- წითელი "პიქსელური" აიქონი ბარათებისთვის -->
+    <symbol id="icon-pixel" viewBox="0 0 28 28">
+      <path d="M10 0h8v8h-8zM0 10h8v8H0zM20 10h8v8h-8zM10 20h8v8h-8z"/>
+    </symbol>
+    <!-- მომხმარებლის აიქონი ("Log In") -->
+    <symbol id="icon-user" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16"/>
+      <circle cx="16" cy="12.5" r="5" fill="#020204"/>
+      <path d="M6.5 25.5c1.5-5 5.2-7 9.5-7s8 2 9.5 7c-2.5 2.6-5.8 4-9.5 4s-7-1.4-9.5-4z" fill="#020204"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- ფიქსირებული შავი ზოლი. სქროლისას იმალება/ჩნდება (.is-hidden — main.js) -->
+   <header>
+  <div class="header" id="header">
+    <div class="container">
+      <div class="header__bar">
+
+        <!-- ლოგო -->
+        <a class="logo" href="#top">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <!-- ჰამბურგერ-ღილაკი (მხოლოდ პატარა ეკრანზე) -->
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
+
+        <!-- მენიუ: ბმულები + Log In -->
+        <div class="menu" id="site-menu">
+          <ul class="menu__list">
+            <li><a class="menu__link" href="about.html">About</a></li>
+            <li><a class="menu__link" href="#trails">Trails</a></li>
+            <li><a class="menu__link" href="#news">Blog</a></li>
+            <li><a class="menu__link" href="#contact">Contact</a></li>
+          </ul>
+          <a class="menu__link menu__link--login" href="#top">
+            <svg class="menu__icon" aria-hidden="true"><use href="#icon-user"/></svg>
+            Log In
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
+  <!-- ===================== HERO ===================== -->
+  <!-- ფონის ფოტო + დიდი სათაური + ტექსტი + ღილაკი. ყველა ტექსტი ქვემოდან ამოდის -->
+  <div class="hero" id="top">
+    <img class="hero__img" src="./photo/1.avif" alt="Snowy mountain peaks">
+    <div class="container hero__content">
+      <h1 class="hero__title" data-reveal>Welcome to Mount Sleet</h1>
+      <p class="hero__text" data-fade style="--delay:.15s">This is a space to welcome visitors to your site. Grab their attention with copy that clearly states what the site is about, and add an engaging image or video.</p>
+      <a class="btn" href="#trails" data-reveal style="--delay:.3s">Book a Trail</a>
+    </div>
+  </div>
+
+  <!-- ===================== TRAILS ===================== -->
+  <!-- მუქი სექცია: ფოტო მარცხნივ, მარშრუტების სია მარჯვნივ -->
+  <div class="trails" id="trails">
+    <div class="trails__inner">
+      <div class="trails__media">
+        <img class="trails__img" src="./photo/Skiing Downhill.avif" alt="Skier going down a snowy slope" loading="lazy">
+      </div>
+
+      <div class="trails__body">
+        <h2 class="trails__title" data-reveal>Our Trails</h2>
+
+        <!-- თითო <li> = ერთი მარშრუტი: სახელი + დღეები | ფასი | ღილაკი -->
+        <ul>
+          <li class="trail" data-reveal>
+            <div>
+              <h3 class="trail__name">Half Day Snowshoe</h3>
+              <p class="trail__days">Mon, Tue, Wed, Thu, Fri, Sat, Sun</p>
+            </div>
+            <p class="trail__price">$80</p>
+            <a class="btn btn--sm" href="#contact">Book Now</a>
+          </li>
+          <li class="trail" data-reveal>
+            <div>
+              <h3 class="trail__name">Full Day Snowshoe</h3>
+              <p class="trail__days">Mon, Tue, Wed, Thu, Fri, Sat, Sun</p>
+            </div>
+            <p class="trail__price">$120</p>
+            <a class="btn btn--sm" href="#contact">Book Now</a>
+          </li>
+          <li class="trail" data-reveal>
+            <div>
+              <h3 class="trail__name">Winter Walk</h3>
+              <p class="trail__days">Mon, Tue, Wed, Thu, Fri, Sat, Sun</p>
+            </div>
+            <p class="trail__price">$40</p>
+            <a class="btn btn--sm" href="#contact">Book Now</a>
+          </li>
+          <li class="trail" data-reveal>
+            <div>
+              <h3 class="trail__name">Ski Tour</h3>
+              <p class="trail__days">Sat</p>
+            </div>
+            <p class="trail__price">$120</p>
+            <a class="btn btn--sm" href="#contact">Book Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FEATURES ===================== -->
+  <!-- სათაური + ტექსტი + ღილაკი + 4 ბარათი -->
+  <div class="features" id="features">
+    <div class="container">
+      <h2 class="features__title" data-reveal>Make Winter Last Forever</h2>
+
+      <div class="features__row">
+        <p class="features__text" data-fade>This is the space to showcase the specific characteristics and capabilities that make your product stand out. Highlight the key features that set you apart from competitors.</p>
+        <a class="btn" href="#trails" data-reveal>Learn More</a>
+      </div>
+
+      <ul class="cards">
+        <li class="card" data-reveal>
+          <svg class="card__icon" aria-hidden="true"><use href="#icon-pixel"/></svg>
+          <h3 class="card__title">Adventure</h3>
+        </li>
+        <li class="card" data-reveal style="--delay:.1s">
+          <svg class="card__icon" aria-hidden="true"><use href="#icon-pixel"/></svg>
+          <h3 class="card__title">Safety</h3>
+        </li>
+        <li class="card" data-reveal style="--delay:.2s">
+          <svg class="card__icon" aria-hidden="true"><use href="#icon-pixel"/></svg>
+          <h3 class="card__title">Memories</h3>
+        </li>
+        <li class="card" data-reveal style="--delay:.3s">
+          <svg class="card__icon" aria-hidden="true"><use href="#icon-pixel"/></svg>
+          <h3 class="card__title">Experiences</h3>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== PEAK EXPERIENCES ===================== -->
+  <!-- ფონის ფოტო + ბარათი. ბარათი სქროლისას ნელა ტრიალდება შენსკენ (main.js წერს --p ცვლადს) -->
+  <div class="peak" id="peak">
+    <img class="peak__img" src="./photo/Misty Mountain Landscape.avif" alt="Snowy mountain peaks" loading="lazy">
+    <div class="peak__card">
+      <h2 class="peak__title">Peak Experiences</h2>
+      <div>
+        <p class="peak__quote">Use this space to share a testimonial quote about your business, its products or its services. Insert a quote from a real customer or client here to build trust and win over site visitors.</p>
+        <p>Jason</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NEWS ===================== -->
+  <!-- ახალი ამბები: ტექსტი ცენტრში + 3 ბლოგის ბარათი. თითო ბარათი ბმულია და ცალკე გვერდზე გადადის -->
+  <div class="news" id="news">
+    <div class="container">
+      <h2 class="news__title" data-reveal>Sleet News</h2>
+      <p class="news__text" data-fade>This is the area to introduce viewers to the context of this image. Briefly explain what it represents, why it matters, and how it aligns with the theme of your gallery.</p>
+
+      <ul class="posts">
+        <li class="post" data-reveal>
+          <a class="post__link" href="post-1.html">
+            <img class="post__img" src="./photo/hut.avif" alt="Cabin in the snow with skiers" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 · 1 min read</p>
+              <h3 class="post__title">How to Experience Winter Hikes...</h3>
+              <p class="post__excerpt">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your...</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal style="--delay:.1s">
+          <a class="post__link" href="post-2.html">
+            <img class="post__img" src="./photo/nature.avif" alt="Snow covered fir branches" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 · 2 min read</p>
+              <h3 class="post__title">Snow and Weather Report:...</h3>
+              <p class="post__excerpt">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your...</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal style="--delay:.2s">
+          <a class="post__link" href="post-3.html">
+            <img class="post__img" src="./photo/walking.avif" alt="Hiker with a backpack in a snowy valley" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 · 1 min read</p>
+              <h3 class="post__title">Top Winter Navigation Tips</h3>
+              <p class="post__excerpt">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your...</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <a class="btn" href="#news" data-reveal>Read More</a>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <!-- შავი ბლოკი: ლოგო | ბმულები | იურიდიული | სოც. ქსელები | Book Now -->
+  <div class="footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+
+        <a class="logo" href="#top">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <ul class="footer__list">
+          <li><a class="footer__link" href="about.html">About</a></li>
+          <li><a class="footer__link" href="#trails">Trails</a></li>
+          <li><a class="footer__link" href="#news">Blog</a></li>
+          <li><a class="footer__link" href="#contact">Contact</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Privacy Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Terms-Conditions</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Shipping Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Refund Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Accessibility Statement</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Facebook</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Instagram</a></li>
+        </ul>
+
+        <div>
+          <a class="btn" href="#trails">Book Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- header-ის დამალვა/გამოჩენა, ტექსტების ამოსვლა, Peak ბარათის ბრუნვა, მობილური მენიუ -->
+  <script src="./javascript/main.js"></script>
+</body>
+</html>
