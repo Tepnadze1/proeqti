@@ -64,7 +64,7 @@
   <!-- ===================== BANNER ===================== -->
   <!-- განიერი ფოტო; header მის თავზეა -->
   <div class="banner">
-    <img class="banner__img" src="./photo/1.avif" alt="Snowy forested mountains">
+    <img class="banner__img" src="./photo/Misty Mountain Landscape.avif" alt="Snowy forested mountains">
   </div>
 
   <!-- ===================== INTRO ===================== -->
@@ -84,7 +84,7 @@
         <h2 class="split__title" data-reveal>When Snow Falls, We’re Here</h2>
         <p class="split__text" data-fade>This is the space to introduce visitors to your business or brand. Briefly explain who's behind it, what it does and what makes it unique. Share its core values and what your site has to offer.</p>
       </div>
-      <img class="split__img" src="./photo/nature.avif" alt="Hikers in snowshoes walking uphill" loading="lazy">
+      <img class="split__img" src="./photo/hut.avif" alt="Hikers in snowshoes walking uphill" loading="lazy">
     </div>
   </div>
 
@@ -105,29 +105,45 @@
           <h2 class="split__title" data-reveal>Safety First</h2>
           <p class="split__text" data-fade>This is the space to introduce visitors to your business or brand. Briefly explain who's behind it, what it does and what makes it unique. Share its core values and what your site has to offer.</p>
         </div>
-        <img class="split__img" src="./photo/Misty Mountain Landscape.avif" alt="Ski boot clipped into a ski" loading="lazy">
+        <img class="split__img" src="./photo/nature.avif" alt="Ski boot clipped into a ski" loading="lazy">
       </div>
 
     </div>
   </div>
 
-  <!-- ===================== GALLERY ===================== -->
-  <!-- CSS grid, ფოტოებს სხვადასხვა სიმაღლე აქვთ: --tall, --short, --taller (იხ. about.scss) -->
+  
   <div class="gallery">
     <div class="container">
       <h2 class="gallery__title" data-reveal>Sleet Gallery</h2>
 
       <ul class="gallery__grid">
-        <li><img src="./photo/4.avif" alt="Hiker in a yellow jacket" loading="lazy"></li>
-        <li class="tall"><img src="./photo/walking.avif" alt="Three hikers in the snow" loading="lazy"></li>
-        <li><img src="./photo/Misty Mountain Landscape.avif" alt="Group hiking through a snowy forest" loading="lazy"></li>
-        <li class="tall"><img src="./photo/walking.avif" alt="Hiking gear laid out on wood" loading="lazy"></li>
-        <li><img src="./photo/ski2.avif" alt="Rocky peaks above the clouds" loading="lazy"></li>
-        <li><img src="./photo/nature.avif" alt="Skier carrying skis up a slope" loading="lazy"></li>
-        <li class="wide"><img src="./photo/ski.avif" alt="Misty blue mountain layers" loading="lazy"></li>
-        <li class="wide"><img src="./photo/hut.avif" alt="Snowy peak at sunset" loading="lazy"></li>
-        
+        <li class="gallery__item gallery__item--big"><button class="gallery__btn" type="button" aria-label="Open photo 1"><img class="gallery__img" src="./photo/walking.avif" alt="Hiker in a yellow jacket" loading="lazy"></button></li>
+        <li class="gallery__item gallery__item--tall"><button class="gallery__btn" type="button" aria-label="Open photo 2"><img class="gallery__img" src="./photo/nature.avif" alt="Three hikers in the snow" loading="lazy"></button></li>
+        <li class="gallery__item"><button class="gallery__btn" type="button" aria-label="Open photo 3"><img class="gallery__img" src="./photo/hut.avif" alt="Group hiking through a snowy forest" loading="lazy"></button></li>
+        <li class="gallery__item"><button class="gallery__btn" type="button" aria-label="Open photo 4"><img class="gallery__img" src="./photo/4.avif" alt="Hiking gear laid out on wood" loading="lazy"></button></li>
+        <li class="gallery__item gallery__item--wide"><button class="gallery__btn" type="button" aria-label="Open photo 5"><img class="gallery__img" src="./photo/Misty Mountain Landscape.avif" alt="Rocky peaks above the clouds" loading="lazy"></button></li>
+        <li class="gallery__item gallery__item--tall"><button class="gallery__btn" type="button" aria-label="Open photo 6"><img class="gallery__img" src="./photo/1.avif" alt="Skier carrying skis up a slope" loading="lazy"></button></li>
+        <li class="gallery__item gallery__item--tall"><button class="gallery__btn" type="button" aria-label="Open photo 7"><img class="gallery__img" src="./photo/ski2.avif" alt="Misty blue mountain layers" loading="lazy"></button></li>
+        <li class="gallery__item gallery__item--wide"><button class="gallery__btn" type="button" aria-label="Open photo 8"><img class="gallery__img" src="./photo/ski.avif" alt="Snowy peak at sunset" loading="lazy"></button></li>
       </ul>
+    </div>
+  </div>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <!-- ფოტოს გადიდება. თავიდან დამალულია (hidden); ხსნის/ხურავს gallery.js -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox__top">
+      <button class="lightbox__btn lightbox__close" type="button">Close</button>
+    </div>
+
+    <div class="lightbox__stage">
+      <img class="lightbox__img" src="" alt="">
+    </div>
+
+    <div class="lightbox__bottom">
+      <button class="lightbox__btn lightbox__prev" type="button">Prev</button>
+      <p class="lightbox__count"></p>
+      <button class="lightbox__btn lightbox__next" type="button">Next</button>
     </div>
   </div>
 
@@ -172,5 +188,7 @@
 
   <!-- header-ის დამალვა/გამოჩენა, ტექსტების ამოსვლა, მობილური მენიუ -->
   <script src="./javascript/main.js"></script>
+  <!-- გალერეის ფოტოს გადიდება და გადასვლა -->
+  <script src="./javascript/gallery.js"></script>
 </body>
 </html>

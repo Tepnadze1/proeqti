@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Mount Sleet Winter Tours</title>
+
+  <!-- ამ გვერდის სტილი (blog.scss-იდან დაკომპილირებული) -->
+  <link rel="stylesheet" href="./style/blog.css">
+</head>
+<body>
+  <script>document.body.classList.add('js');</script>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-user" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16"/>
+      <circle cx="16" cy="12.5" r="5" fill="#020204"/>
+      <path d="M6.5 25.5c1.5-5 5.2-7 9.5-7s8 2 9.5 7c-2.5 2.6-5.8 4-9.5 4s-7-1.4-9.5-4z" fill="#020204"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <div class="header" id="header">
+    <div class="container">
+      <div class="header__bar">
+
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
+
+        <div class="menu" id="site-menu">
+          <ul class="menu__list">
+            <li><a class="menu__link" href="about.html">About</a></li>
+            <li><a class="menu__link" href="trail.html">Trails</a></li>
+            <li><a class="menu__link menu__link--current" href="blog.html">Blog</a></li>
+            <li><a class="menu__link" href="#contact">Contact</a></li>
+          </ul>
+          <a class="menu__link menu__link--login" href="index.html">
+            <svg class="menu__icon" aria-hidden="true"><use href="#icon-user"/></svg>
+            Log In
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BANNER ===================== -->
+  <div class="banner">
+    <img class="banner__img" src="./photo/Snow-Covered Mountain.avif" alt="Snowy rocky mountain slope">
+  </div>
+
+  <!-- ===================== BLOG ===================== -->
+  <div class="blog">
+    <div class="container">
+      <h1 class="blog__title" data-reveal>Sleet News</h1>
+
+      <!-- კატეგორიები (ჯერ მხოლოდ გარეგნობაა; ფილტრი არ მუშაობს) -->
+      <ul class="blog__tabs">
+        <li><a class="blog__tab blog__tab--active" href="blog.html">All Posts</a></li>
+        <li><a class="blog__tab" href="blog.html">Content Creation</a></li>
+        <li><a class="blog__tab" href="blog.html">Marketing</a></li>
+      </ul>
+
+      <ul class="blog__grid">
+        <li class="post" data-reveal>
+          <!-- მთელი ქარდი ბმულია; მერე post-1.html ცალკე გვერდზე გადაიყვანს (ჯერ არაფერზეა მიბმული) -->
+          <a class="post__link" href="post-1.html">
+            <img class="post__img" src="./photo/walking.avif" alt="Hikers skiing past a snowy cabin" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 <span class="post__dot">·</span> 1 min read</p>
+              <h2 class="post__title">How to Experience Winter Hikes Virtually</h2>
+              <p class="post__text">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal>
+          <a class="post__link" href="post-2.html">
+            <img class="post__img" src="./photo/4.avif" alt="Snowy pine branches" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 <span class="post__dot">·</span> 2 min read</p>
+              <h2 class="post__title">Snow and Weather Report: December</h2>
+              <p class="post__text">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal>
+          <a class="post__link" href="post-3.html">
+            <img class="post__img" src="./photo/hut.avif" alt="Hiker looking over a snowy valley" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 <span class="post__dot">·</span> 1 min read</p>
+              <h2 class="post__title">Top Winter Navigation Tips</h2>
+              <p class="post__text">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal>
+          <a class="post__link" href="post-4.html">
+            <img class="post__img" src="./photo/walking.avif" alt="Backpack and boots in the snow" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 <span class="post__dot">·</span> 2 min read</p>
+              <h2 class="post__title">Our Favorite Winter Walking Gear</h2>
+              <p class="post__text">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal>
+          <a class="post__link" href="post-5.html">
+            <img class="post__img" src="./photo/ski.avif" alt="Chairlifts in a foggy forest" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 <span class="post__dot">·</span> 2 min read</p>
+              <h2 class="post__title">Terrain Status</h2>
+              <p class="post__text">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....</p>
+            </div>
+          </a>
+        </li>
+        <li class="post" data-reveal>
+          <a class="post__link" href="post-6.html">
+            <img class="post__img" src="./photo/ea71bb_9c47f1ae399041eab8bec8ca522d16ad~mv2.avif" alt="Two hikers walking in deep snow" loading="lazy">
+            <div class="post__body">
+              <p class="post__meta">Jan 25, 2023 <span class="post__dot">·</span> 1 min read</p>
+              <h2 class="post__title">Must-Do Winter Hikes</h2>
+              <p class="post__text">Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading....</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <ul class="footer__list">
+          <li><a class="footer__link" href="about.html">About</a></li>
+          <li><a class="footer__link" href="trail.html">Trails</a></li>
+          <li><a class="footer__link" href="blog.html">Blog</a></li>
+          <li><a class="footer__link" href="#contact">Contact</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Privacy Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Terms-Conditions</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Shipping Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Refund Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Accessibility Statement</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Facebook</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Instagram</a></li>
+        </ul>
+
+        <div>
+          <a class="btn" href="booking.html">Book Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="./javascript/main.js"></script>
+</body>
+</html>

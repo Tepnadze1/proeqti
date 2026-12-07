@@ -1,0 +1,457 @@
+// ==========================================================
+// trail.scss — Trails გვერდის სტილი (ცალკე ფაილი; header და footer იგივეა, რაც მთავარ გვერდზე).
+// კომპილაცია: Live Sass Compiler → style/trail.css
+// mobile-first: ძირითადი სტილი ტელეფონისთვისაა, დიდ ეკრანზე @include up(...)-ით იზრდება.
+// ==========================================================
+
+// ---------- ცვლადები ----------
+$black: #020204;
+$white: #ffffff;
+$red: #dc3330;
+$ice: #e6ebf3;
+
+$md: 768px;
+$lg: 1100px;
+$gutter: 20px;
+$gutter-md: 40px;
+
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// ---------- reset და საბაზო ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  // შრიფტს (font-family) შენ თვითონ დაამატებ აქ
+  line-height: 1.5;
+  color: $black;
+  background-color: $white;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+// ---------- საერთო: container და ღილაკი ----------
+.container {
+  width: 100%;
+  max-width: 1536px;
+  margin-inline: auto;
+  padding-inline: $gutter;
+
+  @include up($md) {
+    padding-inline: $gutter-md;
+  }
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: $white;
+  background-color: $red;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  &--sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+// ---------- ანიმაცია ----------
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease var(--delay, 0s), transform 1s ease var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js [data-fade] {
+  opacity: 0;
+  transition: opacity 1.8s ease var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-fade] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// ==========================================================
+// HEADER
+// ==========================================================
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  padding-top: 12px;
+  transition: transform 0.5s ease;
+
+  &.is-hidden {
+    transform: translateY(-130%);
+  }
+
+  &__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    color: $white;
+    background-color: $black;
+  }
+
+  &__toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+
+    @include up($lg) {
+      display: none;
+    }
+  }
+
+  &__toggle-bar {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  &.is-open &__toggle-bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  &.is-open &__toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open &__toggle-bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.9rem;
+  line-height: 1.1;
+  color: $black;
+  background-color: $white;
+
+  &__name {
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+
+  &__sub {
+    font-size: 1rem;
+  }
+
+  @include up($lg) {
+    padding: 0.5rem 1.6rem 0.6rem;
+
+    &__name {
+      font-size: 1.9rem;
+    }
+
+    &__sub {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 1rem 1.25rem 1.5rem;
+  background-color: $black;
+
+  .header.is-open & {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible,
+    &--current {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+    fill: $white;
+  }
+
+  @include up($lg) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    position: static;
+    width: auto;
+    margin-left: 3.5rem;
+    padding: 0;
+    background-color: transparent;
+
+    &__list {
+      flex-direction: row;
+      gap: 1.75rem;
+    }
+
+    &__link {
+      padding: 0;
+    }
+
+    &__link--login {
+      margin-right: 3rem;
+    }
+  }
+}
+
+// ==========================================================
+// BANNER
+// ==========================================================
+.banner {
+  max-width: 1536px;
+  margin-inline: auto;
+
+  &__img {
+    width: 100%;
+    height: 18rem;
+    object-fit: cover;
+
+    @include up($lg) {
+      height: 29.7rem;
+    }
+  }
+}
+
+// ==========================================================
+// INTRO
+// ==========================================================
+.intro {
+  padding-block: 3.5rem 4rem;
+  text-align: center;
+
+  @include up($lg) {
+    padding-block: 4rem 6rem;
+  }
+
+  &__title {
+    font-size: clamp(2.5rem, 9vw, 5.75rem);
+  }
+
+  &__text {
+    max-width: 38rem;
+    margin: 2rem auto 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+
+    @include up($lg) {
+      font-size: 1.25rem;
+    }
+  }
+}
+
+// ==========================================================
+// TRAILS — 4 ბარათი: ტელეფონზე ერთმანეთის ქვეშ, ტაბლეტზე 2 სვეტი, კომპიუტერზე 4.
+// ბარათი: ფოტო, სახელი, დღეები, ფასი და Book Now (booking.html-ზე გადადის)
+// ==========================================================
+.trails {
+  padding-bottom: 4rem;
+
+  @include up($lg) {
+    padding-bottom: 6rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 8px;
+
+    @include up($md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include up($lg) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: $ice;
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    letter-spacing: 0;
+  }
+
+  &__days {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+  }
+
+  // ფასი და ღილაკი ბარათის ბოლოში ეწებება (ბარათები ერთნაირი სიმაღლისაა)
+  &__price {
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.9375rem;
+  }
+
+  &__btn {
+    margin-top: 1rem;
+  }
+}
+
+// ==========================================================
+// FOOTER
+// ==========================================================
+.footer {
+  padding-block: 3.5rem;
+  color: $white;
+  background-color: $black;
+
+  &__grid {
+    display: grid;
+    gap: 2.5rem;
+
+    @include up($md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include up($lg) {
+      grid-template-columns: 1.2fr 1fr 1.5fr 1.2fr auto;
+      gap: 2rem;
+    }
+  }
+
+  .logo {
+    justify-self: start;
+    align-self: start;
+  }
+
+  &__list {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  &__link {
+    font-size: 1.125rem;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    &--line {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
