@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | Mount Sleet Winter Tours</title>
+
+  <!-- ამ გვერდის სტილი (login.scss-იდან დაკომპილირებული) -->
+  <link rel="stylesheet" href="./style/login.css">
+</head>
+<body>
+  <script>document.body.classList.add('js');</script>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="icon-user" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16"/>
+      <circle cx="16" cy="12.5" r="5" fill="#020204"/>
+      <path d="M6.5 25.5c1.5-5 5.2-7 9.5-7s8 2 9.5 7c-2.5 2.6-5.8 4-9.5 4s-7-1.4-9.5-4z" fill="#020204"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- Log In ბმული ამ გვერდზე ქვეხაზგასმულია (menu__link--current) -->
+  <div class="header" id="header">
+    <div class="container">
+      <div class="header__bar">
+
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
+
+        <div class="menu" id="site-menu">
+          <ul class="menu__list">
+            <li><a class="menu__link" href="about.html">About</a></li>
+            <li><a class="menu__link" href="trail.html">Trails</a></li>
+            <li><a class="menu__link" href="blog.html">Blog</a></li>
+            <li><a class="menu__link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="menu__link menu__link--login menu__link--current" href="login.html">
+            <svg class="menu__icon" aria-hidden="true"><use href="#icon-user"/></svg>
+            Log In
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== LOG IN ===================== -->
+  <!-- კომპიუტერზე: მარცხნივ ფოტო, მარჯვნივ ღია ცისფერი ბარათი. ტელეფონზე მხოლოდ ბარათი.
+       ველები HTML ცხრილშია (table): ტელეფონზე უჯრები ერთმანეთის ქვეშ ეწყობა, ტაბლეტიდან — ნიშანი | ველი -->
+  <div class="auth">
+    <div class="auth__wrap">
+
+      <img class="auth__photo" src="./photo/1.avif" alt="Snowy mountain peak at sunrise" loading="lazy">
+
+      <div class="auth__card">
+        <h1 class="auth__title" data-reveal>Log In</h1>
+        <p class="auth__text" data-fade>Welcome back! Log in to manage your bookings and discover new winter trails.</p>
+
+        <!-- ფეიკ ფორმა: არსად იგზავნება (action="#") -->
+        <form action="#" method="post">
+          <table class="login">
+            <tbody>
+              <tr>
+                <td class="login__cell login__cell--label"><label class="login__label" for="login-email">Email</label></td>
+                <td class="login__cell"><input class="login__input" id="login-email" name="email" type="email" autocomplete="email" required></td>
+              </tr>
+              <tr>
+                <td class="login__cell login__cell--label"><label class="login__label" for="login-pass">Password</label></td>
+                <td class="login__cell"><input class="login__input" id="login-pass" name="password" type="password" autocomplete="current-password" required></td>
+              </tr>
+              <tr>
+                <td class="login__cell" colspan="2">
+                  <div class="login__split">
+                    <label class="login__check"><input type="checkbox" name="remember"> Remember me</label>
+                    
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="login__cell" colspan="2"><button class="btn login__submit" type="submit">Log In</button></td>
+              </tr>
+              
+                
+              
+            </tbody>
+          </table>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <div class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <ul class="footer__list">
+          <li><a class="footer__link" href="about.html">About</a></li>
+          <li><a class="footer__link" href="trail.html">Trails</a></li>
+          <li><a class="footer__link" href="blog.html">Blog</a></li>
+          <li><a class="footer__link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#">Privacy Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#">Terms-Conditions</a></li>
+          <li><a class="footer__link footer__link--line" href="#">Shipping Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#">Refund Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#">Accessibility Statement</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#">Facebook</a></li>
+          <li><a class="footer__link footer__link--line" href="#">Instagram</a></li>
+        </ul>
+
+        <div>
+          <a class="btn" href="booking.html">Book Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="./javascript/main.js"></script>
+</body>
+</html>
