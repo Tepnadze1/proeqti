@@ -521,19 +521,9 @@ h3 {
 }
 
 .posts {
-  display: grid;
+  display: flex;
   gap: 12px;
   text-align: left;
-}
-@media (min-width: 768px) {
-  .posts {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 1100px) {
-  .posts {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 .post {

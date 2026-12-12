@@ -173,7 +173,7 @@
       date: `${y}-${m}-${d}`,
       time: formatTime(selectedSlot)
     });
-    window.location.href = `booking-form.html?${query.toString()}`;
+    window.location.href = `acc.html?${query.toString()}`;
   });
 
   // ---------- დასაწყისი: პირველი თავისუფალი დღე ავირჩიოთ ----------

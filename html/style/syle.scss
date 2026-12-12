@@ -625,19 +625,11 @@ h3 {
 
 // ბლოგის ბარათები: ტელეფონზე 1, ტაბლეტზე 2, კომპიუტერზე 3 სვეტი
 .posts {
-  display: grid;
+  display: flex;
   gap: 12px;
   text-align: left;
-
-  @include up($md) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @include up($lg) {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
-
+ 
 .post {
   background-color: $white;
   border: 1px solid #dfe4ec;

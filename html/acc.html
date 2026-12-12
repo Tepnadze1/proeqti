@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport აუცილებელია ტელეფონზე სწორი ზომისთვის (mobile-first) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Form | Mount Sleet Winter Tours</title>
+
+  <!-- ამ გვერდის სტილი (about.scss-იდან დაკომპილირებული) -->
+  <link rel="stylesheet" href="./style/acc.css">
+</head>
+<body>
+  <!-- ამბობს CSS-ს, რომ JS მუშაობს (ანიმაციების დასამალად/გამოსაჩენად) -->
+  <script>document.body.classList.add('js');</script>
+
+  <!-- აიქონები ერთხელ აქ აღიწერება და ქვემოთ <use>-თი მეორდება -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- მომხმარებლის აიქონი ("Log In") -->
+    <symbol id="icon-user" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16"/>
+      <circle cx="16" cy="12.5" r="5" fill="#020204"/>
+      <path d="M6.5 25.5c1.5-5 5.2-7 9.5-7s8 2 9.5 7c-2.5 2.6-5.8 4-9.5 4s-7-1.4-9.5-4z" fill="#020204"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- იგივე header, რაც მთავარ გვერდზეა. სქროლისას იმალება/ჩნდება (main.js).
+       menu__link--current = ამ გვერდის ბმული (ქვეხაზგასმული) -->
+  <div class="header" id="header">
+    <div class="container">
+      <div class="header__bar">
+
+        <!-- ლოგო -->
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <!-- ჰამბურგერ-ღილაკი, 3 ხაზი (მხოლოდ პატარა ეკრანზე) -->
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
+
+        <!-- მენიუ: ბმულები + Log In -->
+        <div class="menu" id="site-menu">
+          <ul class="menu__list">
+            <li><a class="menu__link" href="about.html">About</a></li>
+            <li><a class="menu__link" href="trail.html">Trails</a></li>
+            <li><a class="menu__link" href="blog.html">Blog</a></li>
+            <li><a class="menu__link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="menu__link menu__link--login" href="index.html">
+            <svg class="menu__icon" aria-hidden="true"><use href="#icon-user"/></svg>
+            Log In
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BOOKING FORM ===================== -->
+  <!-- ფორმა + მარჯვნივ არჩეული სერვისის დეტალები. სერვისი, თარიღი და დრო მოდის booking.html-იდან (მისამართით).
+       ველები HTML ცხრილშია (table): ტელეფონზე უჯრები ერთმანეთის ქვეშ ეწყობა, ტაბლეტიდან — 2 სვეტი -->
+  <div class="bform">
+    <div class="bform__inner">
+
+      <a class="bform__back" id="back-link" href="booking.html">
+        <svg class="bform__chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        Back
+      </a>
+
+      <h1 class="bform__title" data-reveal>Booking Form</h1>
+
+      <div class="bform__layout">
+
+        <!-- მარცხენა ნაწილი: ანგარიში + მომხმარებლის მონაცემები -->
+        <div class="bform__main">
+
+          <p class="account">Have an account? <a class="account__link" href="login.html">Log in</a></p>
+
+          <h2 class="bform__sub">Client Details</h2>
+
+          <!-- ფეიკ ფორმა: არსად იგზავნება; Book Now ღილაკი მარჯვნივ არის და ამ ფორმას აგზავნის (form="booking-form") -->
+          <form id="booking-form" action="#" method="post">
+            <table class="fields">
+              <tbody>
+                <tr>
+                  <td class="fields__cell fields__cell--left">
+                    <label class="fields__label" for="first-name">First name *</label>
+                    <input class="fields__input" id="first-name" name="first-name" type="text" autocomplete="given-name" required>
+                  </td>
+                  <td class="fields__cell fields__cell--right">
+                    <label class="fields__label" for="last-name">Last name *</label>
+                    <input class="fields__input" id="last-name" name="last-name" type="text" autocomplete="family-name" required>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="fields__cell fields__cell--left">
+                    <label class="fields__label" for="email">Email *</label>
+                    <input class="fields__input" id="email" name="email" type="email" autocomplete="email" required>
+                  </td>
+                  <td class="fields__cell fields__cell--right">
+                    <label class="fields__label" for="phone">Phone</label>
+                    <!-- ქვეყნის არჩევა (ჩამოსაშლელი) + ნომერი ერთ ველში -->
+                    <div class="phone">
+                      <select class="phone__code" name="country" aria-label="Country code">
+                        <option value="+995">Georgia +995</option>
+                        <option value="+33">France +33</option>
+                        <option value="+49">Germany +49</option>
+                        <option value="+34">Spain +34</option>
+                        <option value="+351">Portugal +351</option>
+                      </select>
+                      <input class="phone__number" id="phone" name="phone" type="tel" autocomplete="tel-national">
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="fields__cell fields__cell--full" colspan="2">
+                    <label class="fields__label" for="message">Add your message</label>
+                    <textarea class="fields__input fields__input--area" id="message" name="message" rows="3"></textarea>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </form>
+        </div>
+
+        <!-- მარჯვენა ნაწილი: არჩეული სერვისი, ფასი და Book Now -->
+        <div class="summary">
+          <h2 class="summary__title">Booking Details</h2>
+
+          <p class="summary__name" id="sum-name">Half Day Snowshoe</p>
+          <p class="summary__when" id="sum-when">No date selected yet</p>
+
+          <details class="summary__more">
+            <summary class="summary__toggle">More details</summary>
+            <p class="summary__text" id="sum-info"></p>
+          </details>
+
+          <h3 class="summary__pay">Payment Details</h3>
+          <p class="summary__total"><span>Total</span> <span id="sum-total">$80</span></p>
+
+          <button class="btn summary__book" type="submit" form="booking-form">Book Now</button>
+          <p class="summary__done" id="done" aria-live="polite" hidden></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <!-- ზუსტად იგივე footer, რაც მთავარ გვერდზეა -->
+  <div class="footer">
+    <div class="container">
+      <div class="footer__grid">
+
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <ul class="footer__list">
+          <li><a class="footer__link" href="about.html">About</a></li>
+          <li><a class="footer__link" href="trail.html">Trails</a></li>
+          <li><a class="footer__link" href="blog.html">Blog</a></li>
+          <li><a class="footer__link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Privacy Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Terms-Conditions</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Shipping Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Refund Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Accessibility Statement</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Facebook</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Instagram</a></li>
+        </ul>
+
+        <div>
+          <a class="btn" href="trail.html#trails">Book Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- header-ის დამალვა/გამოჩენა, ტექსტების ამოსვლა, მობილური მენიუ -->
+  <script src="./javascript/main.js"></script>
+  <!-- ფორმა: არჩეული სერვისის ჩვენება და Book Now -->
+  <script src="./javascript/acc.js"></script>
+</body>
+</html>
