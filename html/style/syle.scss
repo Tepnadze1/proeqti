@@ -5,6 +5,9 @@
 // mobile-first: ძირითადი სტილი ტელეფონისთვისაა, დიდ ეკრანზე @include up(...)-ით იზრდება.
 // ==========================================================
 
+
+@use 'fonts';
+
 // ---------- ცვლადები ----------
 $black: #020204;
 $white: #ffffff;
@@ -22,6 +25,9 @@ $gutter-md: 40px;
     @content;
   }
 }
+
+
+
 
 // ---------- reset და საბაზო ----------
 *,
@@ -43,7 +49,8 @@ body {
   // შრიფტს (font-family) შენ თვითონ დაამატებ აქ
   line-height: 1.5;
   color: $black;
-  background-color: $white;
+   font-family: 'MyFont', Arial, sans-serif;
+  line-height: 1.5;
   overflow-x: hidden; // დამატებითი დაცვა ჰორიზონტალური სქროლისგან
 }
 
@@ -633,16 +640,19 @@ h3 {
 
 .post {
   background-color: $white;
+  border: 1px solid #dfe4ec;
 
-  // მთელი ბარათი ბმულია (ცალკე გვერდზე გადადის); hover-ზე მხოლოდ სათაურს ექნება ქვეხაზი
+  // მთელი ბარათი ბმულია (ცალკე გვერდზე გადადის);
+  // hover-ზე სათაური და ტექსტი წითლდება (ქვეხაზის გარეშე)
   &__link {
     display: block;
     height: 100%;
 
     &:hover .post__title,
-    &:focus-visible .post__title {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    &:hover .post__excerpt,
+    &:focus-visible .post__title,
+    &:focus-visible .post__excerpt {
+      color: $red;
     }
   }
 
@@ -665,11 +675,13 @@ h3 {
     margin-bottom: 0.5rem;
     font-size: 1.25rem;
     letter-spacing: 0;
+    transition: color 0.25s ease;
   }
 
   &__excerpt {
     font-size: 0.875rem;
     line-height: 1.4;
+    transition: color 0.25s ease;
   }
 }
 

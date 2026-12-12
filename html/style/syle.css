@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "MyFont";
+  src: url("../fonts/NotoSans_Condensed-Bold.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 *,
 *::before,
 *::after {
@@ -16,7 +23,8 @@ html {
 body {
   line-height: 1.5;
   color: #020204;
-  background-color: #ffffff;
+  font-family: "MyFont", Arial, sans-serif;
+  line-height: 1.5;
   overflow-x: hidden;
 }
 
@@ -530,14 +538,14 @@ h3 {
 
 .post {
   background-color: #ffffff;
+  border: 1px solid #dfe4ec;
 }
 .post__link {
   display: block;
   height: 100%;
 }
-.post__link:hover .post__title, .post__link:focus-visible .post__title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.post__link:hover .post__title, .post__link:hover .post__excerpt, .post__link:focus-visible .post__title, .post__link:focus-visible .post__excerpt {
+  color: #dc3330;
 }
 .post__img {
   width: 100%;
@@ -556,10 +564,12 @@ h3 {
   margin-bottom: 0.5rem;
   font-size: 1.25rem;
   letter-spacing: 0;
+  transition: color 0.25s ease;
 }
 .post__excerpt {
   font-size: 0.875rem;
   line-height: 1.4;
+  transition: color 0.25s ease;
 }
 
 .footer {

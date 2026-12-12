@@ -1,0 +1,658 @@
+// ==========================================================
+// post.scss — ბლოგის პოსტის გვერდის სტილი (ცალკე ფაილი; header და footer იგივეა, რაც მთავარ გვერდზე).
+// კომპილაცია: Live Sass Compiler → style/post.css
+// mobile-first: ძირითადი სტილი ტელეფონისთვისაა, დიდ ეკრანზე @include up(...)-ით იზრდება.
+// ==========================================================
+
+// შრიფტის რეგისტრაცია (_fonts.scss)
+@use 'fonts';
+
+// ---------- ცვლადები ----------
+$black: #020204;
+$white: #ffffff;
+$red: #dc3330;     // ღილაკების და აიქონების წითელი
+$ice: #e6ebf3;     // ღია ცისფერი ფონი (ბარათები, ახალი ამბები)
+
+$md: 768px;      // ტაბლეტი
+$lg: 1100px;     // კომპიუტერი
+$gutter: 20px;   // გვერდებიდან დაშორება ტელეფონზე
+$gutter-md: 40px;
+
+// "მხოლოდ ამ სიგანის და მეტ ეკრანზე"
+@mixin up($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+// ---------- reset და საბაზო ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; // მენიუს ბმულებზე რბილი სქროლი
+}
+
+body {
+  font-family: 'MyFont', Arial, sans-serif;
+  line-height: 1.5;
+  color: $black;
+  background-color: $white;
+  overflow-x: hidden; // დამატებითი დაცვა ჰორიზონტალური სქროლისგან
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+// ყველა სათაური: განიერი მსხვილი შრიფტი
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+// fixed header-ის ქვეშ არ მოხვდეს სექცია #ბმულზე გადასვლისას
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+// ---------- საერთო: container და ღილაკი ----------
+.container {
+  width: 100%;
+  max-width: 1536px;
+  margin-inline: auto;
+  padding-inline: $gutter;
+
+  @include up($md) {
+    padding-inline: $gutter-md;
+  }
+}
+
+// წითელი ღილაკი. hover-ზე მხოლოდ ქვეხაზი ჩნდება
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: $white;
+  background-color: $red;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  // პატარა ვარიანტი ("Book Now")
+  &--sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+// ---------- ანიმაცია: ტექსტი ქვემოდან ამოდის ----------
+// [data-reveal] ელემენტი თავიდან გამჭვირვალეა და 40px ქვემოთაა.
+// js/main.js ამატებს .is-visible-ს, როცა ელემენტი ეკრანზე შემოდის.
+// --delay ცვლადით ელემენტებს ერთმანეთის მიყოლებით ვაჩენთ.
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease var(--delay, 0s), transform 1s ease var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// [data-fade] — პარაგრაფები: მხოლოდ ნელა ჩნდება, ამოსვლის გარეშე
+.js [data-fade] {
+  opacity: 0;
+  transition: opacity 1.8s ease var(--delay, 0s);
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-fade] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// ==========================================================
+// HEADER — ფიქსირებული შავი ზოლი. ქვემოთ სქროლისას ზევით "იმალება"
+// (.is-hidden), ზევით სქროლისას ისევ ჩნდება. JS-ი main.js-ში.
+// ==========================================================
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  padding-top: 12px;
+  transition: transform 0.5s ease;
+
+  &.is-hidden {
+    transform: translateY(-130%);
+  }
+
+  // შავი ზოლი: ლოგო მარცხნივ, მენიუ მარჯვნივ
+  &__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    color: $white;
+    background-color: $black;
+  }
+
+  // ჰამბურგერ-ღილაკი (მხოლოდ ტელეფონზე/ტაბლეტზე)
+  &__toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+
+    @include up($lg) {
+      display: none;
+    }
+  }
+
+  &__toggle-bar {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background-color: currentColor;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  // გახსნისას 3 ხაზი "X"-ად იქცევა (შუა ხაზი ქრება)
+  &.is-open &__toggle-bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+  }
+
+  &.is-open &__toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open &__toggle-bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+  }
+}
+
+// ლოგო: თეთრი ყუთი ორი ხაზით
+.logo {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.9rem;
+  line-height: 1.1;
+  color: $black;
+  background-color: $white;
+
+  &__name {
+    font-weight: 800;
+    font-size: 1.125rem;
+  }
+
+  &__sub {
+    font-size: 1rem;
+  }
+
+  @include up($lg) {
+    padding: 0.5rem 1.6rem 0.6rem;
+
+    &__name {
+      font-size: 1.9rem;
+    }
+
+    &__sub {
+      font-size: 1.75rem;
+    }
+  }
+}
+
+// მენიუ: ტელეფონზე დამალულია და ზოლის ქვემოთ იხსნება, კომპიუტერზე — ერთ ხაზზე
+.menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 1rem 1.25rem 1.5rem;
+  background-color: $black;
+
+  .header.is-open & {
+    display: block;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+
+    &:hover,
+    &:focus-visible,
+    &--current {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  // "Log In" — აიქონი + ტექსტი
+  &__icon {
+    width: 2rem;
+    height: 2rem;
+    fill: $white;
+  }
+
+  @include up($lg) {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    position: static;
+    width: auto;
+    margin-left: 3.5rem;
+    padding: 0;
+    background-color: transparent;
+
+    &__list {
+      flex-direction: row;
+      gap: 1.75rem;
+    }
+
+    &__link {
+      padding: 0;
+    }
+
+    // Log In ოდნავ შიგნით, მარჯვენა კიდიდან
+    &__link--login {
+      margin-right: 3rem;
+    }
+  }
+}
+
+// ==========================================================
+// POST — ერთი პოსტის გვერდი: კატეგორიები, სტატია, Recent Posts, Comments.
+// header fixed-ია, ამიტომ ზევიდან დამატებითი დაშორებაა.
+// ==========================================================
+.post-page {
+  padding-block: 7rem 4rem;
+  background-color: $white;
+
+  @include up($lg) {
+    padding-block: 9rem 6rem;
+  }
+}
+
+// ყველა ბლოკი (სტატია, Recent Posts, Comments) ერთი სიგანის სვეტშია
+.post-page__col {
+  width: 100%;
+  max-width: 752px;
+  margin-inline: auto;
+}
+
+// ---------- კატეგორიები ----------
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+
+  &__link {
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    // აქტიური კატეგორია (ამ პოსტის) — წითელი
+    &--active {
+      color: $red;
+    }
+  }
+}
+
+// ---------- სტატია ----------
+.article {
+  padding: 1.5rem 1.25rem 2rem;
+  border: 1px solid #e6e6e6;
+
+  @include up($md) {
+    padding: 3rem 3rem 2.5rem;
+  }
+
+  @include up($lg) {
+    padding: 4rem 5rem 3rem;
+  }
+
+  // ავტორი · თარიღი · წაკითხვის დრო
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  &__avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: #c9ced6;
+  }
+
+  &__title {
+    margin-top: 1.5rem;
+    font-size: clamp(1.75rem, 7vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  &__subtitle {
+    margin-top: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    margin-block: 1.5rem;
+    object-fit: cover;
+  }
+
+  &__text {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  &__heading {
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+    letter-spacing: 0;
+  }
+
+  // ციტატა: წითელი ხაზი მარცხნივ
+  &__quote {
+    margin-block: 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid $red;
+    font-size: 0.9375rem;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  // #ჰეშთეგები წითელია
+  &__tag {
+    color: $red;
+  }
+
+  // გაზიარების აიქონები ორ ხაზს შორის
+  &__share {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-block: 1.1rem;
+    border-block: 1px solid #d8d8d8;
+  }
+
+  &__icon-btn {
+    display: flex;
+
+    &:hover,
+    &:focus-visible {
+      color: $red;
+    }
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 1.1rem;
+    font-size: 0.75rem;
+  }
+
+  &__like {
+    margin-left: auto;
+    color: $red;
+  }
+}
+
+// აიქონის საერთო ზომა
+.ico {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &--fill {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+// ---------- Recent Posts ----------
+.recent {
+  margin-top: 2rem;
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+  }
+
+  &__all:hover,
+  &__all:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  // ტელეფონზე 1 სვეტი, ტაბლეტიდან 3
+  &__grid {
+    display: grid;
+    gap: 1rem;
+
+    @include up($md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.mini {
+  border: 1px solid #e6e6e6;
+
+  &__link {
+    display: block;
+    height: 100%;
+
+    // hover-ზე სათაური წითლდება (ბლოგის ქარდებივით)
+    &:hover .mini__title,
+    &:focus-visible .mini__title {
+      color: $red;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  &__body {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  &__title {
+    min-height: 2.8em;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    letter-spacing: 0;
+    transition: color 0.25s ease;
+  }
+
+  &__stats {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #d8d8d8;
+    font-size: 0.6875rem;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  &__like {
+    margin-left: auto;
+    color: $red;
+  }
+}
+
+// ---------- Comments ----------
+.comments {
+  margin-top: 1.5rem;
+  padding: 2rem 1.25rem 2.5rem;
+  border: 1px solid #e6e6e6;
+
+  @include up($md) {
+    padding: 2.5rem 3rem 3rem;
+  }
+
+  @include up($lg) {
+    padding: 3rem 5rem 3.5rem;
+  }
+
+  &__title {
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid #d8d8d8;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+  }
+
+  &__input {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 1.1rem 0.9rem;
+    font: inherit;
+    font-size: 0.875rem;
+    color: $black;
+    background-color: $white;
+    border: 1px solid #b9b9b9;
+    border-radius: 4px;
+
+    &:focus {
+      outline: 2px solid $black;
+      outline-offset: 2px;
+    }
+  }
+}
+
+// ==========================================================
+// FOOTER — შავი ბლოკი: ლოგო | ბმულები | იურიდიული | სოც. ქსელები | Book Now
+// ტელეფონზე ყველაფერი ერთმანეთის ქვეშაა.
+// ==========================================================
+.footer {
+  padding-block: 3.5rem;
+  color: $white;
+  background-color: $black;
+
+  &__grid {
+    display: grid;
+    gap: 2.5rem;
+
+    @include up($md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include up($lg) {
+      grid-template-columns: 1.2fr 1fr 1.5fr 1.2fr auto;
+      gap: 2rem;
+    }
+  }
+
+  // ლოგო ბადეში მთელ სვეტს არ ავსებს
+  .logo {
+    justify-self: start;
+    align-self: start;
+  }
+
+  &__list {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  &__link {
+    font-size: 1.125rem;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    // ხაზგასმული ბმულები (Privacy Policy, Facebook...)
+    &--line {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

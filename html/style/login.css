@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "MyFont";
+  src: url("../fonts/NotoSans_Condensed-Bold.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 *,
 *::before,
 *::after {
@@ -14,6 +21,7 @@ html {
 }
 
 body {
+  font-family: "MyFont", Arial, sans-serif;
   line-height: 1.5;
   color: #020204;
   background-color: #ffffff;

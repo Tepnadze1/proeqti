@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport აუცილებელია ტელეფონზე სწორი ზომისთვის (mobile-first) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snow and Weather Report: December | Mount Sleet Winter Tours</title>
+
+  <!-- ამ გვერდის სტილი (post.scss-იდან დაკომპილირებული) -->
+  <link rel="stylesheet" href="./style/post.css">
+</head>
+<body>
+  <!-- ამბობს CSS-ს, რომ JS მუშაობს (ანიმაციების დასამალად/გამოსაჩენად) -->
+  <script>document.body.classList.add('js');</script>
+
+  <!-- აიქონები ერთხელ აქ აღიწერება და ქვემოთ <use>-თი მეორდება -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- მომხმარებლის აიქონი ("Log In") -->
+    <symbol id="icon-user" viewBox="0 0 32 32">
+      <circle cx="16" cy="16" r="16"/>
+      <circle cx="16" cy="12.5" r="5" fill="#020204"/>
+      <path d="M6.5 25.5c1.5-5 5.2-7 9.5-7s8 2 9.5 7c-2.5 2.6-5.8 4-9.5 4s-7-1.4-9.5-4z" fill="#020204"/>
+    </symbol>
+
+    <!-- პოსტის აიქონები -->
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8.5-5.2-8.5-11A4.8 4.8 0 0 1 12 7.2 4.8 4.8 0 0 1 20.5 10c0 5.8-8.5 11-8.5 11z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.3-1.2 1.3-1.2H17V2h-2.7C11.5 2 10 3.7 10 6.2V8H7.5v3.3H10V22h4V11.3h2.8L17.3 8z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.6-1 1.8-1.9 3.6-1.9 3.2 0 3.6 2.1 3.6 4.8V20H17v-5.8c0-1.3 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V20H10z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3.5-3.5a4 4 0 0 0-5.7-5.7L12 6.3M14 10a4 4 0 0 0-5.7 0l-3.5 3.5a4 4 0 0 0 5.7 5.7L12 17.7"/></symbol>
+  </svg>
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- იგივე header, რაც მთავარ გვერდზეა. სქროლისას იმალება/ჩნდება (main.js).
+       menu__link--current = ამ გვერდის ბმული (ქვეხაზგასმული) -->
+  <div class="header" id="header">
+    <div class="container">
+      <div class="header__bar">
+
+        <!-- ლოგო -->
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <!-- ჰამბურგერ-ღილაკი, 3 ხაზი (მხოლოდ პატარა ეკრანზე) -->
+        <button class="header__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+          <span class="header__toggle-bar"></span>
+        </button>
+
+        <!-- მენიუ: ბმულები + Log In -->
+        <div class="menu" id="site-menu">
+          <ul class="menu__list">
+            <li><a class="menu__link" href="about.html">About</a></li>
+            <li><a class="menu__link" href="trail.html">Trails</a></li>
+            <li><a class="menu__link menu__link--current" href="blog.html">Blog</a></li>
+            <li><a class="menu__link" href="contact.html">Contact</a></li>
+          </ul>
+          <a class="menu__link menu__link--login" href="login.html">
+            <svg class="menu__icon" aria-hidden="true"><use href="#icon-user"/></svg>
+            Log In
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== POST ===================== -->
+  <div class="post-page">
+    <div class="container">
+      <div class="post-page__col">
+
+        <!-- კატეგორიები: ყველა ბმულია (ამ პოსტის კატეგორია წითელია).
+             ფილტრი ჯერ არ მუშაობს, ამიტომ სამივე blog.html-ზე გადადის -->
+        <ul class="cats">
+          <li><a class="cats__link" href="blog.html">All Posts</a></li>
+          <li><a class="cats__link cats__link--active" href="blog.html#content-creation">Content Creation</a></li>
+          <li><a class="cats__link" href="blog.html#marketing">Marketing</a></li>
+        </ul>
+
+        <!-- ---------- სტატია ---------- -->
+        <div class="article">
+          <p class="article__meta">
+            <span class="article__avatar"></span>
+            <span>Admin</span><span>·</span><span>Jan 25, 2023</span><span>·</span><span>2 min read</span>
+          </p>
+
+          <h1 class="article__title" data-reveal>Snow and Weather Report: December</h1>
+          <p class="article__subtitle" data-fade>Create a blog post subtitle that summarizes your post in a few short, punchy sentences and entices your audience to continue reading.</p>
+
+          <img class="article__img" src="./photo/ski.avif" alt="Snowy pine branches">
+
+          <p class="article__text" data-fade>Welcome to your blog post. Use this space to connect with your readers and potential customers in a way that’s current and interesting. Think of it as an ongoing conversation where you can share updates about business, trends, news, and more.</p>
+
+          <h2 class="article__heading" data-reveal>Design with Ease</h2>
+          <blockquote class="article__quote" data-fade>“Do you have a design in mind for your blog? Whether you prefer a trendy postcard look or you’re going for a more editorial style blog - there’s a stunning layout for everyone.”</blockquote>
+          <p class="article__text" data-fade>Every layout comes with the latest social features built in. Readers will be able to easily share posts on social networks like Facebook and Twitter, view how many people have liked a post, made comments and more. With Wix, building your online community has never been easier.</p>
+
+          <h2 class="article__heading" data-reveal>Create Relevant Content</h2>
+          <p class="article__text" data-fade>You’ll be posting loads of engaging content, so be sure to keep your blog organized with Categories that also allow readers to explore more of what interests them. Each category of your blog has its own page that’s fully customizable. Add a catchy title, a brief description and a beautiful image to the category page header to truly make it your own. You can also add tags (#vacation <span class="article__tag">#dream</span> <span class="article__tag">#summer</span>) throughout your posts to reach more people, and help readers search for relevant content. Using hashtags can expand your post reach and help people find the content that matters to them. Go ahead, <span class="article__tag">#hashtag</span> away.</p>
+
+          <h2 class="article__heading" data-reveal>Stun Your Readers</h2>
+          <blockquote class="article__quote" data-fade>“Be original, show off your style, and tell your story.”</blockquote>
+          <p class="article__text" data-fade>Blogging gives your site a voice, so let your business’ personality shine through. Are you a creative agency? Go wild with original blog posts about recent projects, cool inspirational ideas, or what your company culture is like. Add images, and videos to really spice it up, and pepper it with slang to keep readers interested. Are you a programmer? Stay on the more technical side by offering weekly tips, tricks, and hacks that show off your knowledge of the industry. No matter what type of business you have, one thing is for sure - blogging gives your business the opportunity to be heard in a way in a different and unconventional way.</p>
+
+          <h2 class="article__heading" data-reveal>Get Inspired</h2>
+          <p class="article__text" data-fade>To keep up with all things Wix, including website building tips and interesting articles, head over to the Wix Blog. You may even find yourself inspired to start crafting your own blog, adding unique content, and stunning images and videos. Start creating your own blog now. Good luck!</p>
+
+          <!-- გაზიარება -->
+          <div class="article__share">
+            <a class="article__icon-btn" href="#" aria-label="Share on Facebook"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-fb"/></svg></a>
+            <a class="article__icon-btn" href="#" aria-label="Share on X"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></a>
+            <a class="article__icon-btn" href="#" aria-label="Share on LinkedIn"><svg class="ico ico--fill" aria-hidden="true"><use href="#i-in"/></svg></a>
+            <a class="article__icon-btn" href="#" aria-label="Copy link"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg></a>
+          </div>
+          <div class="article__stats">
+            <span>0 views</span>
+            <span>0 comments</span>
+            <span class="article__like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+          </div>
+        </div>
+
+        <!-- ---------- Recent Posts: ქარდები სხვა პოსტებზე გადადის ---------- -->
+        <div class="recent">
+          <div class="recent__head">
+            <h2 class="recent__title">Recent Posts</h2>
+            <a class="recent__all" href="blog.html">See All</a>
+          </div>
+          <ul class="recent__grid">
+          <li class="mini" data-reveal>
+            <a class="mini__link" href="post-1.html">
+              <img class="mini__img" src="./photo/hut.avif" alt="Hikers skiing past a snowy cabin" loading="lazy">
+              <div class="mini__body">
+                <h3 class="mini__title">How to Experience Winter Hikes Virtually</h3>
+                <div class="mini__stats">
+                  <span class="mini__stat"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> 0</span>
+                  <span class="mini__stat"><svg class="ico" aria-hidden="true"><use href="#i-comment"/></svg> 0</span>
+                  <span class="mini__like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="mini" data-reveal>
+            <a class="mini__link" href="post-3.html">
+              <img class="mini__img" src="./photo/walking.avif" alt="Hiker looking over a snowy valley" loading="lazy">
+              <div class="mini__body">
+                <h3 class="mini__title">Top Winter Navigation Tips</h3>
+                <div class="mini__stats">
+                  <span class="mini__stat"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> 0</span>
+                  <span class="mini__stat"><svg class="ico" aria-hidden="true"><use href="#i-comment"/></svg> 0</span>
+                  <span class="mini__like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          <li class="mini" data-reveal>
+            <a class="mini__link" href="post-4.html">
+              <img class="mini__img" src="./photo/nature.avif" alt="Backpack and boots in the snow" loading="lazy">
+              <div class="mini__body">
+                <h3 class="mini__title">Our Favorite Winter Walking Gear</h3>
+                <div class="mini__stats">
+                  <span class="mini__stat"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg> 0</span>
+                  <span class="mini__stat"><svg class="ico" aria-hidden="true"><use href="#i-comment"/></svg> 0</span>
+                  <span class="mini__like"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></span>
+                </div>
+              </div>
+            </a>
+          </li>
+          </ul>
+        </div>
+
+        <!-- ---------- Comments (ჯერ მხოლოდ გარეგნობა) ---------- -->
+        <div class="comments">
+          <h2 class="comments__title">Comments</h2>
+          <input class="comments__input" type="text" placeholder="Write a comment..." aria-label="Write a comment">
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <!-- ზუსტად იგივე footer, რაც მთავარ გვერდზეა -->
+  <div class="footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+
+        <a class="logo" href="index.html">
+          <span class="logo__name">Mount Sleet</span>
+          <span class="logo__sub">Winter Tours</span>
+        </a>
+
+        <ul class="footer__list">
+          <li><a class="footer__link" href="about.html">About</a></li>
+          <li><a class="footer__link" href="trail.html">Trails</a></li>
+          <li><a class="footer__link" href="blog.html">Blog</a></li>
+          <li><a class="footer__link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Privacy Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Terms-Conditions</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Shipping Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Refund Policy</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Accessibility Statement</a></li>
+        </ul>
+
+        <ul class="footer__list">
+          <li><a class="footer__link footer__link--line" href="#contact">Facebook</a></li>
+          <li><a class="footer__link footer__link--line" href="#contact">Instagram</a></li>
+        </ul>
+
+        <div>
+          <a class="btn" href="trail.html#trails">Book Now</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- header-ის დამალვა/გამოჩენა, ტექსტების ამოსვლა, მობილური მენიუ -->
+  <script src="./javascript/main.js"></script>
+</body>
+</html>

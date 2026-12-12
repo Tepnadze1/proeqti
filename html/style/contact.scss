@@ -3,7 +3,7 @@
 // კომპილაცია: Live Sass Compiler → style/contact.css
 // mobile-first: ძირითადი სტილი ტელეფონისთვისაა, დიდ ეკრანზე @include up(...)-ით იზრდება.
 // ==========================================================
-
+@use 'fonts';
 // ---------- ცვლადები ----------
 $black: #020204;
 $white: #ffffff;
@@ -38,7 +38,7 @@ html {
 }
 
 body {
-  // შრიფტს (font-family) შენ თვითონ დაამატებ აქ
+  font-family: 'MyFont', Arial, sans-serif;
   line-height: 1.5;
   color: $black;
   background-color: $white;

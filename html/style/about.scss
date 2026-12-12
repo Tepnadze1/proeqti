@@ -39,11 +39,11 @@ html {
 }
 
 body {
-  // შრიფტს (font-family) შენ თვითონ დაამატებ აქ
+  font-family: 'MyFont', Arial, sans-serif;
   line-height: 1.5;
   color: $black;
   background-color: $white;
-  overflow-x: hidden; // დამატებითი დაცვა ჰორიზონტალური სქროლისგან
+  overflow-x: hidden;
 }
 
 img,
