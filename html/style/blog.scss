@@ -103,7 +103,7 @@ h3 {
   &:hover,
   &:focus-visible {
     text-decoration: underline;
-    text-underline-offset: 4px;
+      text-underline-offset: 4px;
   }
 
   &--sm {
@@ -379,8 +379,7 @@ h3 {
 
     &:hover .post__title,
     &:focus-visible .post__title {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+      color: #dc3330;
     }
   }
 
